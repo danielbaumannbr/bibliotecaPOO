@@ -1,6 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import { CreateLivroDto } from './dto/create-livro.dto';
-import { UpdateLivroDto } from './dto/update-livro.dto';
+import { Injectable, NotFoundException } from '@nestjs/common';
+
 import { Livro } from './entities/livro.entity';
 
 @Injectable()
@@ -12,7 +11,7 @@ export class LivrosService {
   create(titulo: string, autor: string, qtd_pagina: number) {
     //Instanciar novo objeto livro
     const novoLivro = new Livro();
-    novoLivro.id = this.livros.length++;
+    novoLivro.id = this.livros.length+1;
     novoLivro.titulo = titulo;
     novoLivro.autor = autor;
     novoLivro.qtd_pagina = qtd_pagina;
@@ -24,9 +23,12 @@ export class LivrosService {
     return this.livros;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} livro`;
-  }
+// Jeito seguro de buscar
+findOne(id: number) {
+  const livro = this.livros.find(l => l && l.id === id); // O 'l &&' ignora os nulls
+  if (!livro) throw new NotFoundException('Livro não existe');
+  return livro;
+}
 
   // Adicione esses métodos dentro da classe LivrosService
   update(id: number, dadosAtualizados: Partial<Livro>) {
