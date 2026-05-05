@@ -2,15 +2,14 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { LivrosService } from './livros.service';
 
 import { UpdateLivroDto } from './dto/update-livro.dto';
-import { Livro } from './entities/livro.entity';
 
 @Controller('livros')
 export class LivrosController {
-  constructor(private readonly livrosService: LivrosService) {}
+  constructor(private readonly livrosService: LivrosService) { }
 
   @Post()
-  create(@Body() dados:{titulo:string;autor:string;qtd_pagina:number}) {
-    return this.livrosService.create(dados.titulo,dados.autor,dados.qtd_pagina);
+  create(@Body() dados:{titulo:string;autor:string;qtd_paginas:number}) {
+    return this.livrosService.create(dados.titulo,dados.autor,dados.qtd_paginas);
   }
 
   @Get()
@@ -24,12 +23,12 @@ export class LivrosController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dados:Partial<Livro> ) {
-    return this.livrosService.update(+id, dados);
+  update(@Param('id') id: string, @Body() updateLivroDto: UpdateLivroDto) {
+    return this.livrosService.update(+id, updateLivroDto);
   }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
+  @Delete(':id') // Rota: DELETE /livros/1
+  remover(@Param('id') id: string) {
     return this.livrosService.remove(+id);
   }
 }
