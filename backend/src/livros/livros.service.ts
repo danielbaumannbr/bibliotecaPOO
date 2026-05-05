@@ -7,15 +7,15 @@ import { Livro } from './entities/livro.entity';
 export class LivrosService {
   //encapsulamento
   // Pilar POO: Encapsulamento,Herança,Polimorfismo  
-  private livros:Livro[]=[];
+  private livros: Livro[] = [];
 
-  create(titulo:string,autor:string,qtd_pagina:number) {
+  create(titulo: string, autor: string, qtd_pagina: number) {
     //Instanciar novo objeto livro
     const novoLivro = new Livro();
-    novoLivro.id=this.livros.length++;
-    novoLivro.titulo=titulo;
-    novoLivro.autor=autor;
-    novoLivro.qtd_pagina=qtd_pagina;
+    novoLivro.id = this.livros.length + 1;
+    novoLivro.titulo = titulo;
+    novoLivro.autor = autor;
+    novoLivro.qtd_pagina = qtd_pagina;
     this.livros.push(novoLivro);
     return novoLivro;
   }
@@ -28,11 +28,23 @@ export class LivrosService {
     return `This action returns a #${id} livro`;
   }
 
-  update(id: number, updateLivroDto: UpdateLivroDto) {
-    return `This action updates a #${id} livro`;
+  update(id: number, dados: Partial<Livro>) {
+    const index = this.livros.findIndex(livro => livro.id === id);
+    if (index >= 0) {
+      this.livros[index] = { ...this.livros[index], ...dados };
+      return `O livro #${id} foi atualizado com sucesso.`;
+    }
+    return `O livro #${id} não foi atualizado com sucesso`;
+
   }
 
   remove(id: number) {
-    return `This action removes a #${id} livro`;
+    const index = this.livros.findIndex(livro => livro.id === id);
+    if (index >= 0) {
+      this.livros.splice(index, 1);
+      return `O livro #${id} foi removido com sucesso.`;
+    }
+    return `O livro #${id} não foi encontrado.`;
+
   }
 }
